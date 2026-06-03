@@ -14,25 +14,28 @@ vector<int> lin(int ini,int fin){
     return vec1;
 }
 
-
+template<typename...Args>
+vector<int> ZeroModulusDiv(const vector<int>& arr, Args...args){
+    int size=arr.size();
+    vector<int> res;
+    for (int i=0; i<size; i++){
+        if (((args!=0 && arr[i]%args==0)||...)){
+            res.push_back(arr[i]);
+        }
+    }
+return res;
+}
 
 
 int main(){
     int s=0, n=10;
     vector<int> arr=lin(s,n);
     
-    int res[n]={};
+    vector<int> res=ZeroModulusDiv(arr,3,5);
     
-    int j=0;
-    for (int i=0; i<n; i++){//make this a function that returns res array, ideally with multiple variables of which the user put in and you find modulus for
-        if (arr[i]%3==0 || arr[i]%5==0){
-            res[j]=arr[i];
-            j++;
-        }
-    }
 
     int sum=0;//see whether to fit sum into or not
-    for (int i=0;i<n;i++){
+    for (int i=0;i<res.size();i++){
         cout<<res[i]<<endl;
         sum+=res[i];
     }
